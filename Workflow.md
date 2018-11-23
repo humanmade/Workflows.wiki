@@ -93,7 +93,7 @@ This method dictates who (or what) receives the message. It can also take a few 
 
 #### `array`
 
-An array of any of the following: recipient handler IDs, user IDs, usernames, email addresses or callbacks.
+An array of any of the following: recipient handler IDs, user IDs, usernames, user roles, email addresses or callbacks.
 
 #### `int`
 
@@ -101,7 +101,7 @@ A valid user ID.
 
 #### `string`
 
-Can be a recipient handler ID (see the [`Event` object's `add_recipient_handler` method](Event#add_recipient_handler), a username or email address.
+Can be a recipient handler ID (see the [`Event` object's `add_recipient_handler` method](Event#add_recipient_handler), a username, user role or email address.
 
 #### `callable`
 
