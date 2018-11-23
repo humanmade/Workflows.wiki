@@ -4,7 +4,7 @@ Like the other objects of Workflows it provides a fluent interface to define the
 
 ## Static Methods
 
-### `register( string $id ) : Event`
+### `register( string $id ) : Event`{.php}
 
 Creates and returns an `Event` object instance that can be referenced later. If no specific action or listener is set the `id` is used as the action hook.
 
