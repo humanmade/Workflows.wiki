@@ -1,4 +1,4 @@
-The `Workflow` object is the engine that ties together `Event`s and `Destination`s. It is responsible for passing data between the `Event` and it's message tags and custom recipient handlers.
+The `Workflow` object is the engine that ties together [`Event`](Event)s and [`Destination`](Destination)s. It is responsible for passing data between the `Event` and it's message tags and custom recipient handlers.
 
 The `Workflow` object provides a fluent interface to chain configuration steps together.
 
