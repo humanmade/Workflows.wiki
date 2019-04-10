@@ -134,12 +134,55 @@ The schema is am optional way to sanitise the data returned with the action webh
 
 This is arbitrary data passed to `Destination` handlers. You can ignore this most of the time as it is used internally to pass configurable data from `UI` objects to `Event` and `Destination` objects.
 
-### `add_recipient_handler( string $id, callable $callback, string $name = '' ): Event`
+### `add_recipient_handler( string $id, callable $callback, string $name = '' ) : Event`
 
-@todo
+A recipient handler takes data from the event callback and transforms it into an array of user IDs or user objects. This allows you to deliver notifications to dynamic recipients for an event.
+
+Example usage:
+
+```php
+Event::register( 'action_that_passes_post_object' )
+  ->add_recipient_handler(
+    'author',
+    function ( WP_Post $post ) {
+      return [ get_user_by( 'id', $post->post_author ) ];
+    },
+    __( 'Post Author' ) // Optional human readable name used in the admin UI.
+  ); 
+```
 
 ### `add_ui( string|UI $ui ) : Event`
 
-@todo
+Adding a UI to the event allows website administrators to use this event trigger to create custom workflows in the admin.
 
+The minimum requirement is a string label describing the event that users can select from in the admin. You can also pass a full `UI` object with custom fields to create configurable event handlers.
 
+Example:
+
+```php
+Event::register( 'publish_post' )
+  ->add_ui( __( 'When a post is published' ) );
+```
+
+### `get_ui() : UI`
+
+Returns the `UI` object associated with an event if one exists. You can use this to chain configuration of your UI or make changes to an existing one.
+
+```php
+Event::register( 'publish_post' )
+  ->add_ui( __( 'When a post of the following type is published' ) )
+  ->get_ui()
+    ->add_field( 
+      'type', 
+      __( 'Post types' ), 
+      'select', 
+      [
+        'options' => array_values( array_map( function ( WP_Post_Type $post_type ) {
+          return [
+            'label' => $post_type->label,
+            'value' => $post_type->name,
+          ];
+        }, get_post_types( [ 'public' => true ], 'objects' ) ) ),
+      ] 
+    );
+```
