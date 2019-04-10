@@ -38,7 +38,7 @@ A UI can describe form fields that allow for adding custom configuration data. T
 - `$params` is a collection of additional data used to create the field
   - `description`: An optional string with additional help text
   - For "select" fields only:
-    - `options`: an array of arrays with `key` and `value` labels, eg. `[ [ 'label' => 'One', 'value' => 1 ] ]`
+    - `options`: an array of arrays with `label` and `value` keys, eg. `[ [ 'label' => 'One', 'value' => 1 ] ]`
     - `multi`: boolean, if true multiple items can be selected
     - `endpoint`: array, this is a dynamic alternative to `options` with the following keys:
       - `url`: a REST API endpoint to retrieve options from. Must return an array.
