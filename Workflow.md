@@ -133,7 +133,7 @@ A valid user ID.
 
 #### `string`
 
-Can be a recipient handler ID (see the [`Event` object's `add_recipient_handler` method](Event#add_recipient_handler), a username, user role or email address.
+Can be a recipient handler ID (see the [`Event` object's `add_recipient_handler` method](Event#add_recipient_handler), a username, user role or an email address associated with a WordPress user.
 
 #### `callable`
 
