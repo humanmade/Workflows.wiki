@@ -87,6 +87,38 @@ Workflow::register()
 
 This allows you to add message actions (follow up actions eg. "view post") without creating an `Event` object directly or adding some extra actions in certain situations. See the [`Event` object's `add_message_action()` method for more information](Event#add_message_action).
 
+To pass actions via the `what()` method use the following syntax:
+
+```php
+Workflow::register()
+  ->when( 'publish_post' )
+  ->what(
+    function ( $post_id ) { 
+      return sprintf( '%s has just been published', get_the_title( $post_id ) );
+    },
+    '', // Empty message text
+    // Message actions should be a keyed array of arrays defining the parameters 
+    // passed to `Event()->add_message_action()` eg:
+    [
+      // Top level key is the action ID string
+      'view_post' => [
+        'text' => __( 'View post' ),
+        'callback_or_url' => function ( $post_id ) {
+          return get_the_permalink( $post_id );
+        },
+        'args' => function ( $post_id ) {
+          return [
+           'post_id' => $post_id,
+          ];
+        },
+        'schema' => [
+          'post_id' => 'intval',
+        ]
+      ]
+    ]
+  );
+```
+
 ### `who( array|int|string|callable $who ) : Workflow`
 
 This method dictates who (or what) receives the message. It can also take a few forms:
