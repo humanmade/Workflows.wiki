@@ -36,6 +36,18 @@ Removes a registered `Destination`.
 Destination::remove( '<id>' );
 ```
 
+## Default Destinations
+The following default destinations exist and are visible in the UI.
+
+### `dashboard`
+Sends a notification to the dashboard.
+
+### `email`
+Sends an email notification.
+
+### `slack`
+Sends a notification to Slack.
+
 ## Public Methods
 
 ### `set_handler( callable $handler ) : Destination`
