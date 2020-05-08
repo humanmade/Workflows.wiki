@@ -28,6 +28,36 @@ Removes a registered `Event`.
 Event::remove( '<id>' );
 ```
 
+## Default Events
+### `draft_to_pending`
+Triggered when a post is pending review.
+
+See [`{$old_status}_to_{$new_status}`](https://developer.wordpress.org/reference/hooks/old_status_to_new_status/)
+
+### `publish_post`
+Triggered when a post is published.
+
+See [`{$new_status}_{$post->post_type}`](https://developer.wordpress.org/reference/hooks/new_status_post-post_type/)
+
+### `publish_page`
+Triggered when a page is published.
+See [`{$new_status}_{$post->post_type}`](https://developer.wordpress.org/reference/hooks/new_status_post-post_type/)
+
+### `transition_post_status`
+Triggered when a post changes status.
+
+See [`transition_post_status`](https://developer.wordpress.org/reference/hooks/transition_post_status/)
+
+### `published_comment`
+Triggered when a new comment is published.
+
+See [`wp_insert_comment`](http://developer.wordpress.org/reference/functions/wp_insert_comment/)
+
+### `new_editorial_comment`
+Triggered when a new editorial comment is added.
+
+See [`wp_insert_comment`](http://developer.wordpress.org/reference/functions/wp_insert_comment/)
+
 ## Public Methods
 
 ### `set_listener( string|array|callable $listener ) : Event`
