@@ -29,6 +29,8 @@ Event::remove( '<id>' );
 ```
 
 ## Default Events
+The following events are built into the Workflows plugin and appear as options in the UI.
+
 ### `draft_to_pending`
 Triggered when a post is pending review.
 
