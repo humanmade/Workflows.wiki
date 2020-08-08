@@ -46,9 +46,28 @@ Triggered when a page is published.
 See [`{$new_status}_{$post->post_type}`](https://developer.wordpress.org/reference/hooks/new_status_post-post_type/)
 
 ### `transition_post_status`
-Triggered when a post changes status.
 
-See [`transition_post_status`](https://developer.wordpress.org/reference/hooks/transition_post_status/)
+Triggered when a post changes status. Use the UI data to specify which status to look for transitions to and from, as well as the post type.
+
+For example, here is the even for a post published for the first time:
+
+```php
+Event::get( 'transition_post_status' )
+	->get_ui()
+		->set_data( [
+			'from' => [
+				'draft',
+				'new',
+				'pending',
+			],
+			'to' => 'publish',
+			'types' => [
+				'post',
+			],
+		] );
+```
+
+See [`transition_post_status`](https://developer.wordpress.org/reference/hooks/transition_post_status/) for more information about this action.
 
 ### `published_comment`
 Triggered when a new comment is published.
